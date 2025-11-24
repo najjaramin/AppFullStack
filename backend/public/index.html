@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appareils App</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+    .appareil { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>Gestion des Appareils</h1>
+  <div id="appareils"></div>
+  <script>
+    // Code JavaScript pour interagir avec l'API
+    fetch('/api/appareils')
+      .then(response => response.json())
+      .then(data => {
+        const container = document.getElementById('appareils');
+        data.forEach(appareil => {
+          const div = document.createElement('div');
+          div.className = 'appareil';
+          div.textContent = `${appareil.name} - ${appareil.status}`;
+          container.appendChild(div);
+        });
+      });
+  </script>
+</body>
+</html>
